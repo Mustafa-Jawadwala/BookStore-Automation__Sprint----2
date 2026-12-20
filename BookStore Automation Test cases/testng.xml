@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite parallel="false" name="BookStore Test Suite">
+  <test name="BookStore Tests">
+    <classes>
+      <class name="com.bookstore.BookAutomation.BookStoreTest"/>
+      <class name="com.bookstore.BookAutomation.BookSearchTest"/>
+      <class name="com.bookstore.BookAutomation.BookDetailsTest"/>
+      <class name="com.bookstore.BookAutomation.CartTest"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->
+
+
+
+
+
