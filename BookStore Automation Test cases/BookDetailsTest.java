@@ -1,7 +1,7 @@
-
 package com.bookstore.BookAutomation;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -93,5 +93,33 @@ public class BookDetailsTest extends BaseTest {
         Assert.assertTrue(reviews.isDisplayed());
 
         System.out.println("Book detail tabs verified");
+    }
+
+    @Test
+    public void invalidBookIdShouldNotShowBookDetails() {
+
+        // book_999999 is a book id that does not exist in the store
+        driver.get("https://bookstore.itfreesource.workers.dev/books/book_999999");
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        boolean titleShown;
+
+        try {
+            wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                    By.cssSelector("[data-testid='detail-book-title']")
+                )
+            );
+            titleShown = true;
+        } catch (TimeoutException e) {
+            // Title never appeared - this is the correct behaviour
+            titleShown = false;
+        }
+
+        Assert.assertFalse(titleShown,
+            "Book details page opened for a book id that does not exist");
+
+        System.out.println("Invalid book id does not show a book detail page");
     }
 }
