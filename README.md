@@ -1,38 +1,82 @@
-# 📚 BookStoreAutomation
+<div align="center">
 
-<p align="center">
-  <b>Web Application Automation Testing using Selenium</b>
+# BookStoreAutomation
+
+**Web Application Automation Testing using Selenium**
+
+A Java and TestNG suite that checks search, book details and cart behaviour<br/>
+on the ITFreeSource Academy Book Store.
+
+<p>
+  <img src="https://img.shields.io/badge/Java-11-ED8B00?logo=openjdk&logoColor=white" alt="Java 11"/>
+  <img src="https://img.shields.io/badge/Selenium-4.27.0-43B02A?logo=selenium&logoColor=white" alt="Selenium 4.27.0"/>
+  <img src="https://img.shields.io/badge/TestNG-test%20framework-CD3333" alt="TestNG"/>
+  <img src="https://img.shields.io/badge/Maven-build-C71A36?logo=apachemaven&logoColor=white" alt="Maven"/>
+  <a href="https://github.com/Mustafa-Jawadwala/BookStore-Automation__Sprint----2"><img src="https://img.shields.io/badge/GitHub-repository-181717?logo=github&logoColor=white" alt="GitHub repository"/></a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Java-11-orange?logo=openjdk&logoColor=white" alt="Java 11"/>
-  <img src="https://img.shields.io/badge/Selenium-4.27-43B02A?logo=selenium&logoColor=white" alt="Selenium 4.27"/>
-  <img src="https://img.shields.io/badge/TestNG-Testing-red" alt="TestNG"/>
-  <img src="https://img.shields.io/badge/Maven-Build-C71A36?logo=apachemaven&logoColor=white" alt="Maven"/>
-</p>
+[Overview](#overview) · [Coverage](#test-coverage) · [Results](#test-results) · [Getting Started](#getting-started) · [QA Documentation](#qa-documentation)
+
+</div>
 
 ---
 
-## 🌐 About the Project
+## Overview
 
-A beginner-friendly automation testing project that tests the core functionality of an online bookstore using Selenium WebDriver, Java and TestNG.
+BookStoreAutomation is a functional UI test project built with Java, Selenium WebDriver, TestNG and Maven. It was developed as part of BSc IT academic and practical learning.
 
-**Application under test:** [ITFreeSource Academy Book Store](https://bookstore.itfreesource.workers.dev/books)
+| | |
+|---|---|
+| **Application under test** | [ITFreeSource Academy Book Store](https://bookstore.itfreesource.workers.dev/books) |
+| **Testing objective** | Verify core browsing, search, book detail and cart behaviour in a real browser |
+| **Scope** | 15 automated tests across 4 modules |
 
-## 🛠️ Tech Stack
+## Key Features
+
+| Area | What the tests check |
+|---|---|
+| **Website** | Page title and `/books` URL |
+| **Search** | Search field visibility, existing and non-existing books, clearing the input |
+| **Book details** | Title, author, ISBN, section labels and invalid book ID handling |
+| **Cart** | Adding a book, adding it twice, badge visibility after a page refresh |
+
+## Technology Stack
 
 | Technology | Version | Purpose |
 |---|---|---|
 | Java | Source/target 11 | Programming language |
 | Selenium WebDriver | 4.27.0 | Browser automation |
-| TestNG | 7.10.2 | Test execution |
-| Maven (Surefire 3.5.2) | | Build and dependency management |
-| Google Chrome | | Test browser |
-| Eclipse IDE | | Development environment |
+| TestNG | 7.10.2 in `pom.xml` | Test execution |
+| Maven | Surefire 3.5.2 | Build and dependency management |
+| Google Chrome | 159 in reported execution | Test browser |
+| Eclipse IDE | Development environment | Project development |
 
-## 🧪 Test Coverage
+<details>
+<summary><b>Reported execution environment</b></summary>
 
-| Module | Test Class | Tests |
+<br/>
+
+| Component | Version |
+|---|---|
+| Operating system | Windows 11 |
+| Java runtime | 21.0.11 |
+| Google Chrome | 159.0.8154.113 |
+| ChromeDriver | 159.0.8154.112 |
+| Selenium | 4.27.0 |
+| TestNG (RemoteTestNG) | 7.12.0 |
+
+**Version note:** `pom.xml` declares TestNG 7.10.2, while the reported RemoteTestNG run identified 7.12.0.
+
+**Warnings observed (not test failures):**
+
+- No SLF4J provider was found, so logging defaults to a no-operation logger.
+- Selenium 4.27.0 has no matching CDP implementation for Chrome 159.
+
+</details>
+
+## Test Coverage
+
+| Module | Test Class | Test Count |
 |---|---|---:|
 | Website Verification | `BookStoreTest` | 2 |
 | Book Search | `BookSearchTest` | 4 |
@@ -40,30 +84,33 @@ A beginner-friendly automation testing project that tests the core functionality
 | Shopping Cart | `CartTest` | 4 |
 | **Total** | | **15** |
 
-### What Is Tested
+## Test Results
 
-- ✅ **Website:** page title and `/books` URL
-- 🔍 **Search:** search field, existing book, clearing the field, non-existing book
-- 📖 **Details:** title, author, ISBN, section labels, invalid book ID
-- 🛒 **Cart:** adding a book, adding it twice, cart badge after page refresh
+Latest complete execution:
 
-## 📊 Latest Test Results
-
-| Total | Passed | Failed | Skipped |
-|---:|---:|---:|---:|
-| 15 | 13 | 2 | 0 |
+<p>
+  <img src="https://img.shields.io/badge/total-15-1F6FEB" alt="Total: 15"/>
+  <img src="https://img.shields.io/badge/passed-13-2EA44F" alt="Passed: 13"/>
+  <img src="https://img.shields.io/badge/failed-2-D73A49" alt="Failed: 2"/>
+  <img src="https://img.shields.io/badge/skipped-0-6E7781" alt="Skipped: 0"/>
+</p>
 
 ### Known Issues
 
-| Test | Issue |
+**Failing tests (2)**
+
+| Test | Observation |
 |---|---|
-| `clearSearchField` | The search text remains after `clear()`. Cause not yet confirmed. |
-| `verifyAddingSameBookTwiceShowsCountTwo` | `StaleElementReferenceException` on the second click of Add to Cart. |
-| `verifyQuantityIncrease` | Incomplete: it passes, but only loads the page and has no assertion. |
+| `clearSearchField` | The search input keeps its previous text after `clear()`. Root cause not confirmed. |
+| `verifyAddingSameBookTwiceShowsCountTwo` | `StaleElementReferenceException` on Add to Cart during the second addition. |
 
-Test environment: Windows 11, Java 21.0.11, Chrome 159, ChromeDriver 159.
+**Incomplete test (counted among the 13 passes)**
 
-## 📂 Project Structure
+| Test | Observation |
+|---|---|
+| `verifyQuantityIncrease` | Only loads the book page and has no assertion, so quantity behaviour is not verified. |
+
+## Project Structure
 
 ```text
 BookStoreAutomation/
@@ -86,11 +133,24 @@ BookStoreAutomation/
 └── README.md
 ```
 
-## ▶️ Run the Tests
+| Class | Responsibility |
+|---|---|
+| `BaseTest` | Starts and maximizes Chrome, opens the Books page before each test and quits afterwards |
+| `BookStoreTest` | Checks the page title and URL |
+| `BookSearchTest` | Checks the search field and search behaviour |
+| `BookDetailsTest` | Checks book information and invalid ID handling |
+| `CartTest` | Checks cart actions and the cart badge |
 
-**Prerequisites:** JDK 11 or later, Maven, Google Chrome and an internet connection.
+## Getting Started
 
-**Using Maven**
+### Prerequisites
+
+- JDK 11 or later
+- Maven
+- Google Chrome
+- Internet connection
+
+### Run with Maven
 
 ```bash
 git clone https://github.com/Mustafa-Jawadwala/BookStore-Automation__Sprint----2.git
@@ -98,33 +158,38 @@ cd BookStore-Automation__Sprint----2
 mvn test
 ```
 
-**Using Eclipse**
+### Run with Eclipse
 
-1. Import the project as an existing Maven project.
-2. Allow Maven to download the dependencies.
+1. Import as an existing Maven project.
+2. Allow Maven to resolve dependencies.
 3. Right-click `testng.xml`.
 4. Select **Run As → TestNG Suite**.
 
-## 📄 QA Documentation
+## QA Documentation
 
-- [Software Requirements Specification](docs/BookStore_SRS.pdf)
-- [Test Scenarios](docs/BookStore_Test_Scenarios.xlsx)
-- [Test Cases](docs/BookStore_Test_Cases.xlsx)
-- [Automation Task Identification](docs/BookStore_Automation_Task_Identification.xlsx)
+| Document | Contents |
+|---|---|
+| [Software Requirements Specification](docs/BookStore_SRS.pdf) | Requirements, use cases, risks and traceability |
+| [Test Scenarios](docs/BookStore_Test_Scenarios.xlsx) | Scenario matrix and coverage summaries |
+| [Test Cases](docs/BookStore_Test_Cases.xlsx) | Test steps, expected and actual results |
+| [Automation Task Identification](docs/BookStore_Automation_Task_Identification.xlsx) | Automation tasks, test case mapping and pending improvements |
 
-## 🎯 Learning Outcomes
+## Learning Outcomes
 
-- Browser automation using Selenium WebDriver
-- Writing and organising tests with TestNG
-- Locating elements using XPath and CSS selectors
-- Using explicit waits
-- Validating application behaviour with assertions
-- Writing QA documentation with requirement traceability
+- Selenium WebDriver automation
+- Java-based test development
+- TestNG test organisation
+- XPath and CSS selectors
+- Explicit waits
+- Assertions and validation
+- Maven-based test execution
+- QA documentation and traceability
 
 ---
 
-<p align="center">
-  <b>Developed by Mustafa Jawadwala</b>
-  <br/>
-  BSc IT Student | Aspiring Software Tester
-</p>
+<div align="center">
+
+**Mustafa Jawadwala**<br/>
+BSc IT Student | Aspiring Software Tester
+
+</div>
